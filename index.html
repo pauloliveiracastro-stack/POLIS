@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLIS - Apoio à Atividade Policial</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172b4d;
+}
+
+header {
+  background: #102c50;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+header p {
+  font-size: 14px;
+}
+
+main {
+  padding: 18px;
+  max-width: 800px;
+  margin: auto;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid #ccd5e0;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #102c50;
+  text-align: left;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4edf7;
+}
+
+#conteudo {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  min-height: 100px;
+}
+
+.voltar {
+  background: #102c50;
+  color: white;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>POLIS</h1>
+  <p>Plataforma de Apoio à Atividade Policial</p>
+  <small>Legislação | Procedimentos | Minutas</small>
+</header>
+
+<main>
+
+<input
+  type="search"
+  id="pesquisa"
+  placeholder="Pesquisar assunto policial..."
+  oninput="pesquisar()"
+>
+
+<div id="menu">
+
+<button onclick="abrir('Legislação')">
+  ⚖️ Legislação Policial
+</button>
+
+<button onclick="abrir('Procedimentos')">
+  👮 Procedimentos Policiais
+</button>
+
+<button onclick="abrir('Minutas')">
+  📝 Minutas e Autos Policiais
+</button>
+
+<button onclick="abrir('Trânsito')">
+  🚗 Fiscalização Rodoviária
+</button>
+
+<button onclick="abrir('Crimes')">
+  🚨 Ilícitos Criminais
+</button>
+
+<button onclick="abrir('Contraordenações')">
+  📋 Contraordenações
+</button>
+
+<button onclick="abrir('Armas')">
+  ⚠️ Lei das Armas
+</button>
+
+<button onclick="abrir('Violência Doméstica')">
+  🛡️ Violência Doméstica
+</button>
+
+<button onclick="abrir('Identificação')">
+  🪪 Identificação de Cidadãos
+</button>
+
+<button onclick="abrir('Detenção')">
+  🔒 Detenção de Suspeitos
+</button>
+
+<button onclick="abrir('Atualizações')">
+  📚 Atualizações Legislativas
+</button>
+
+</div>
+
+<div id="conteudo">
+  <h3>Bem-vindo à POLIS</h3>
+  <p>
+    Selecione uma categoria para consultar
+    conteúdos de apoio à atividade policial.
+  </p>
+</div>
+
+</main>
+
+<footer>
+  POLIS - Versão 1.0
+  <p>Ferramenta de apoio. Confirmar sempre a legislação em vigor.</p>
+</footer>
+
+<script>
+
+const assuntos = {
+  "Legislação": [
+    "Código Penal",
+    "Código de Processo Penal",
+    "Lei de Segurança Interna",
+    "Lei Orgânica da PSP",
+    "Lei das Armas",
+    "Código da Estrada"
+  ],
+
+  "Procedimentos": [
+    "Identificação de cidadãos",
+    "Detenção",
+    "Revistas e buscas",
+    "Preservação de prova",
+    "Elaboração de expediente"
+  ],
+
+  "Minutas": [
+    "Auto de notícia",
+    "Auto de denúncia",
+    "Auto de detenção",
+    "Auto de apreensão",
+    "Auto de declarações",
+    "Aditamento",
+    "Informação de serviço",
+    "Preservação de imagens CCTV"
+  ],
+
+  "Trânsito": [
+    "Falta de seguro",
+    "Falta de inspeção",
+    "Condução sem habilitação legal",
+    "Condução sob influência de álcool",
+    "Apreensão de veículos",
+    "Acidentes de viação"
+  ],
+
+  "Crimes": [
+    "Furto",
+    "Roubo",
+    "Burla",
+    "Ofensa à integridade física",
+    "Ameaça",
+    "Desobediência",
+    "Resistência e coação"
+  ],
+
+  "Contraordenações": [
+    "Contraordenações rodoviárias",
+    "Ruído",
+    "Estabelecimentos comerciais",
+    "Consumo de tabaco",
+    "Outras infrações administrativas"
+  ],
+
+  "Armas": [
+    "Detenção ilegal de arma",
+    "Porte de arma",
+    "Transporte de armas",
+    "Apreensão de armas",
+    "Infrações contraordenacionais"
+  ],
+
+  "Violência Doméstica": [
+    "Procedimento policial",
+    "Avaliação de risco",
+    "Proteção da vítima",
+    "Auto de notícia",
+    "Medidas de proteção"
+  ],
+
+  "Identificação": [
+    "Artigo 250.º do CPP",
+    "Pressupostos legais",
+    "Procedimentos",
+    "Minuta policial"
+  ],
+
+  "Detenção": [
+    "Detenção em flagrante delito",
+    "Detenção fora de flagrante delito",
+    "Direitos do detido",
+    "Procedimentos policiais",
+    "Minuta de detenção"
+  ],
+
+  "Atualizações": [
+    "Alterações legislativas",
+    "Jurisprudência",
+    "Novos diplomas legais",
+    "Atualizações de procedimentos"
+  ]
+};
+
+function abrir(categoria) {
+  const conteudo = document.getElementById("conteudo");
+
+  if (!assuntos[categoria]) {
+    conteudo.textContent = "Categoria não encontrada.";
+    return;
+  }
+
+  conteudo.innerHTML = "";
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = categoria;
+  conteudo.appendChild(titulo);
+
+  assuntos[categoria].forEach(assunto => {
+    const botao = document.createElement("button");
+    botao.textContent = assunto;
+    botao.onclick = () => mostrarAssunto(assunto);
+    conteudo.appendChild(botao);
+  });
+}
+
+function mostrarAssunto(assunto) {
+  const conteudo = document.getElementById("conteudo");
+  conteudo.innerHTML = "";
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = assunto;
+
+  const texto = document.createElement("p");
+  texto.textContent =
+    "Conteúdo jurídico, procedimento policial e minuta em preparação.";
+
+  const aviso = document.createElement("p");
+  aviso.textContent =
+    "Antes de qualquer atuação, consultar a legislação oficial em vigor.";
+
+  const voltar = document.createElement("button");
+  voltar.className = "voltar";
+  voltar.textContent = "Voltar ao menu";
+  voltar.onclick = () => {
+    conteudo.innerHTML =
+      "<h3>Selecione uma categoria no menu principal.</h3>";
+  };
+
+  conteudo.append(titulo, texto, aviso, voltar);
+}
+
+function pesquisar() {
+  const termo = document.getElementById("pesquisa")
+    .value.toLowerCase().trim();
+
+  const conteudo = document.getElementById("conteudo");
+
+  if (!termo) {
+    conteudo.innerHTML =
+      "<h3>Selecione uma categoria no menu principal.</h3>";
+    return;
+  }
+
+  conteudo.innerHTML = "";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Resultados da pesquisa";
+  conteudo.appendChild(titulo);
+
+  let encontrados = 0;
+
+  Object.values(assuntos).flat().forEach(assunto => {
+    if (assunto.toLowerCase().includes(termo)) {
+      encontrados++;
+      const botao = document.createElement("button");
+      botao.textContent = assunto;
+      botao.onclick = () => mostrarAssunto(assunto);
+      conteudo.appendChild(botao);
+    }
+  });
+
+  if (!encontrados) {
+    const aviso = document.createElement("p");
+    aviso.textContent = "Nenhum assunto encontrado.";
+    conteudo.appendChild(aviso);
+  }
+}
+
+</script>
+
+</body>
+  </html>
+  
